@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ThemeToggleComponent } from '@angular-dashboard/ui';
 
@@ -7,112 +7,83 @@ import { ThemeToggleComponent } from '@angular-dashboard/ui';
   standalone: true,
   imports: [RouterLink, RouterLinkActive, ThemeToggleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: [
+    `
+      .nav-link {
+        font-size: 0.8125rem;
+        color: #a1a1aa;
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+      .nav-link:hover {
+        color: #fff;
+      }
+      .nav-link.active-route {
+        color: #e2e4ef;
+        font-weight: 500;
+      }
+    `,
+  ],
   template: `
-    <a
-      href="https://bganguly.github.io/#angular_dashboard"
-      (click)="goToPortfolio($event)"
-      class="fixed top-1 left-3 z-50 inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-medium no-underline transition-colors text-zinc-300 hover:text-white"
-      style="background:rgba(0,0,0,0.65);border:1px solid rgba(255,255,255,0.12)"
-      >← Portfolio</a
+    <nav
+      style="position:fixed;top:0;left:0;right:0;z-index:40;border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(15,15,19,0.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)"
     >
-    <header
-      class="sticky top-0 z-40 border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
-    >
-      <div class="flex w-full items-center justify-between px-5 pt-8 pb-3">
-        <div class="flex items-center gap-6">
-          <a routerLink="/" class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">
-            Order Dashboard
-          </a>
-          <nav
-            class="hidden items-center gap-4 md:flex"
-            role="navigation"
-            aria-label="Main navigation"
+      <div
+        style="width:100%;padding:0 1.25rem;height:3.5rem;display:flex;align-items:center;position:relative"
+      >
+        <a
+          href="https://bganguly.github.io/#angular_dashboard"
+          (click)="goToPortfolio($event)"
+          style="display:flex;align-items:center;gap:0.5rem;font-size:0.875rem;color:#a1a1aa;text-decoration:none;transition:color 0.15s;white-space:nowrap"
+          onmouseenter="this.style.color='#fff'"
+          onmouseleave="this.style.color='#a1a1aa'"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
           >
-            <a
-              routerLink="/dashboard"
-              routerLinkActive="!text-indigo-600 font-medium"
-              class="text-sm text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 transition-colors"
-              [routerLinkActiveOptions]="{ exact: false }"
-            >
-              Dashboard
-            </a>
-            <a
-              routerLink="/orders"
-              routerLinkActive="!text-indigo-600 font-medium"
-              class="text-sm text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 transition-colors"
-              [routerLinkActiveOptions]="{ exact: false }"
-            >
-              Orders
-            </a>
-            <a
-              routerLink="/customers"
-              routerLinkActive="!text-indigo-600 font-medium"
-              class="text-sm text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 transition-colors"
-              [routerLinkActiveOptions]="{ exact: false }"
-            >
-              Customers
-            </a>
-          </nav>
-        </div>
-        <div class="flex items-center gap-3">
+            <path d="M19 12H5M5 12l7-7M5 12l7 7" />
+          </svg>
+          Portfolio
+        </a>
+        <span
+          style="position:absolute;left:50%;transform:translateX(-50%);font-weight:600;font-size:0.9375rem;color:#e2e4ef;white-space:nowrap;pointer-events:none"
+        >
+          Angular Dashboard
+        </span>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-left:auto">
+          <a
+            routerLink="/dashboard"
+            routerLinkActive="active-route"
+            class="nav-link"
+            [routerLinkActiveOptions]="{ exact: false }"
+            >Dashboard</a
+          >
+          <a
+            routerLink="/orders"
+            routerLinkActive="active-route"
+            class="nav-link"
+            [routerLinkActiveOptions]="{ exact: false }"
+            >Orders</a
+          >
+          <a
+            routerLink="/customers"
+            routerLinkActive="active-route"
+            class="nav-link"
+            [routerLinkActiveOptions]="{ exact: false }"
+            >Customers</a
+          >
           <app-theme-toggle />
-          <button
-            type="button"
-            class="md:hidden rounded-md p-1 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-            (click)="mobileOpen.set(!mobileOpen())"
-            [attr.aria-expanded]="mobileOpen()"
-            aria-label="Toggle navigation"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="h-5 w-5"
-            >
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
         </div>
       </div>
-      @if (mobileOpen()) {
-        <div class="border-t border-gray-200 px-5 py-3 md:hidden dark:border-gray-800">
-          <nav class="flex flex-col gap-3" role="navigation" aria-label="Mobile navigation">
-            <a
-              routerLink="/dashboard"
-              routerLinkActive="!text-indigo-600 font-medium"
-              class="text-sm text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
-              [routerLinkActiveOptions]="{ exact: false }"
-              (click)="mobileOpen.set(false)"
-              >Dashboard</a
-            >
-            <a
-              routerLink="/orders"
-              routerLinkActive="!text-indigo-600 font-medium"
-              class="text-sm text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
-              [routerLinkActiveOptions]="{ exact: false }"
-              (click)="mobileOpen.set(false)"
-              >Orders</a
-            >
-            <a
-              routerLink="/customers"
-              routerLinkActive="!text-indigo-600 font-medium"
-              class="text-sm text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
-              [routerLinkActiveOptions]="{ exact: false }"
-              (click)="mobileOpen.set(false)"
-              >Customers</a
-            >
-          </nav>
-        </div>
-      }
-    </header>
+    </nav>
   `,
 })
 export class NavComponent {
-  readonly mobileOpen = signal(false);
-
   goToPortfolio(e: MouseEvent) {
     e.preventDefault();
     const url = 'https://bganguly.github.io/#angular_dashboard';

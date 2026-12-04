@@ -9,7 +9,7 @@ import { filter, map, startWith } from 'rxjs/operators';
   standalone: true,
   imports: [RouterOutlet, NavComponent],
   template: `
-    <div class="min-h-screen bg-zinc-50 font-sans dark:bg-black">
+    <div class="min-h-screen bg-zinc-50 font-sans dark:bg-black pt-14">
       @if (!isExplorer()) {
         <app-nav />
       }
@@ -21,10 +21,15 @@ export class AppComponent {
   private router = inject(Router);
   isExplorer = toSignal(
     this.router.events.pipe(
-      filter(e => e instanceof NavigationEnd),
+      filter((e) => e instanceof NavigationEnd),
       map(() => this.router.url.startsWith('/api-explorer')),
-      startWith(typeof window !== 'undefined' && window.location.pathname.startsWith('/api-explorer')),
+      startWith(
+        typeof window !== 'undefined' && window.location.pathname.startsWith('/api-explorer'),
+      ),
     ),
-    { initialValue: typeof window !== 'undefined' && window.location.pathname.startsWith('/api-explorer') },
+    {
+      initialValue:
+        typeof window !== 'undefined' && window.location.pathname.startsWith('/api-explorer'),
+    },
   );
 }
