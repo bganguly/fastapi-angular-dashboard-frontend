@@ -1011,22 +1011,16 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   toggleStatus(s: string): void {
     const cur = this.filters().status;
-    this.filters.update((f) => ({
-      ...f,
+    this.patchFilters({
       status: cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s],
-    }));
-    this.page.set(1);
-    this.loadOrders();
+    });
   }
 
   toggleRegion(code: string): void {
     const cur = this.filters().regionCodes;
-    this.filters.update((f) => ({
-      ...f,
+    this.patchFilters({
       regionCodes: cur.includes(code) ? cur.filter((x) => x !== code) : [...cur, code],
-    }));
-    this.page.set(1);
-    this.loadOrders();
+    });
   }
 
   clearFilters(): void {
@@ -1117,6 +1111,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.aggSvc
       .get(from, to, TOP_N + 1, {
         q: this.searchQuery() || null,
+        status: f.status.length ? f.status.join(',') : null,
+        regionCode: f.regionCodes.length ? f.regionCodes.join(',') : null,
         minTotal: f.totalMin || null,
         maxTotal: f.totalMax || null,
       })
