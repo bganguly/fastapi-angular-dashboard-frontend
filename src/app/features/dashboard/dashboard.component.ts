@@ -23,6 +23,10 @@ import {
 } from '@angular-dashboard/data-access';
 import { DatasetBoundsService, DatasetBounds } from '../../core/services/dataset-bounds.service';
 import { PaginationComponent } from '@angular-dashboard/ui';
+import {
+  MultiSelectFilterComponent,
+  type ComboOption,
+} from '../../shared/components/multi-select-filter/multi-select-filter.component';
 
 Chart.register(...registerables);
 
@@ -64,7 +68,13 @@ const FIELD_CLS =
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, BaseChartDirective, PaginationComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    BaseChartDirective,
+    PaginationComponent,
+    MultiSelectFilterComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     `
@@ -210,37 +220,9 @@ const FIELD_CLS =
             </header>
 
             <div [class.lg:hidden]="sidebarCollapsed()">
-              <!-- Active chips + clear all -->
+              <!-- Active chips (date/total only) + clear all -->
               <div *ngIf="!isEmptyFilters()" class="mb-4 space-y-2">
                 <div class="flex flex-wrap gap-1.5">
-                  <span
-                    *ngFor="let s of filters().status"
-                    class="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-xs text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300"
-                  >
-                    {{ s }}
-                    <button
-                      type="button"
-                      (click)="toggleStatus(s)"
-                      [attr.aria-label]="'Remove ' + s"
-                      class="text-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-200"
-                    >
-                      ×
-                    </button>
-                  </span>
-                  <span
-                    *ngFor="let code of filters().regionCodes"
-                    class="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-xs text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300"
-                  >
-                    {{ regionNameFor(code) }}
-                    <button
-                      type="button"
-                      (click)="toggleRegion(code)"
-                      [attr.aria-label]="'Remove region ' + code"
-                      class="text-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-200"
-                    >
-                      ×
-                    </button>
-                  </span>
                   <span
                     *ngIf="allDates()"
                     class="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-xs text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300"
@@ -294,84 +276,27 @@ const FIELD_CLS =
               </div>
 
               <!-- Status -->
-              <fieldset class="mb-5 space-y-1.5">
-                <legend class="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                  Status
-                </legend>
-                <label
-                  *ngFor="let s of statuses"
-                  class="flex cursor-pointer items-center gap-2 rounded-md px-1 py-0.5 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-800"
-                >
-                  <input
-                    type="checkbox"
-                    [checked]="filters().status.includes(s)"
-                    (change)="toggleStatus(s)"
-                    class="h-3.5 w-3.5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
-                  />
-                  {{ s }}
-                </label>
-              </fieldset>
+              <div class="mb-5">
+                <app-multi-select-filter
+                  legend="Status"
+                  [options]="statusComboOptions"
+                  [selected]="filters().status"
+                  placeholder="Search status…"
+                  (toggled)="toggleStatus($event)"
+                />
+              </div>
 
               <!-- Region -->
-              <fieldset class="mb-5 space-y-2">
-                <legend class="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-500">
-                  Region
-                </legend>
-                <div *ngIf="filters().regionCodes.length" class="flex flex-wrap gap-1">
-                  <span
-                    *ngFor="let code of filters().regionCodes"
-                    class="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-xs text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300"
-                  >
-                    {{ regionNameFor(code) }}
-                    <button
-                      type="button"
-                      (click)="toggleRegion(code)"
-                      [attr.aria-label]="'Remove region ' + code"
-                      class="text-indigo-400 hover:text-indigo-600"
-                    >
-                      ×
-                    </button>
-                  </span>
-                </div>
-                <input
-                  type="search"
-                  [value]="regionSearch()"
-                  (input)="onRegionSearch($event)"
+              <div class="mb-5">
+                <app-multi-select-filter
+                  legend="Region"
+                  [options]="regionComboOptions()"
+                  [selected]="filters().regionCodes"
                   placeholder="Search region…"
-                  [class]="fieldCls"
-                  aria-label="Search regions"
+                  emptyText="No regions loaded yet."
+                  (toggled)="toggleRegion($event)"
                 />
-                <div
-                  class="max-h-44 overflow-y-auto rounded-md border border-gray-200 bg-white py-1 dark:border-gray-700 dark:bg-gray-950"
-                >
-                  <p *ngIf="regions().length === 0" class="px-2 py-1 text-xs text-gray-400">
-                    No regions loaded yet.
-                  </p>
-                  <p
-                    *ngIf="regions().length > 0 && filteredRegions().length === 0"
-                    class="px-2 py-1 text-xs text-gray-400"
-                  >
-                    No matches.
-                  </p>
-                  <button
-                    *ngFor="let r of filteredRegions()"
-                    type="button"
-                    (click)="toggleRegion(r.code)"
-                    class="flex w-full items-center justify-between px-2 py-1 text-left text-sm"
-                    [class.bg-indigo-50]="filters().regionCodes.includes(r.code)"
-                    [class.text-indigo-700]="filters().regionCodes.includes(r.code)"
-                    [class.dark:bg-indigo-950]="filters().regionCodes.includes(r.code)"
-                    [class.dark:text-indigo-300]="filters().regionCodes.includes(r.code)"
-                    [class.text-gray-700]="!filters().regionCodes.includes(r.code)"
-                    [class.hover:bg-gray-100]="!filters().regionCodes.includes(r.code)"
-                    [class.dark:text-gray-200]="!filters().regionCodes.includes(r.code)"
-                    [class.dark:hover:bg-gray-800]="!filters().regionCodes.includes(r.code)"
-                  >
-                    <span>{{ r.name }}</span>
-                    <span *ngIf="filters().regionCodes.includes(r.code)" aria-hidden>✓</span>
-                  </button>
-                </div>
-              </fieldset>
+              </div>
 
               <!-- Date range -->
               <fieldset class="mb-5 space-y-1.5">
@@ -921,6 +846,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
     if (!q) return all;
     return all.filter((r) => r.name.toLowerCase().includes(q) || r.code.toLowerCase().includes(q));
   });
+
+  readonly statusComboOptions: ComboOption[] = ORDER_STATUSES.map((s) => ({ value: s, label: s }));
+
+  readonly regionComboOptions = computed<ComboOption[]>(() =>
+    this.regions().map((r) => ({ value: r.code, label: r.name || r.code })),
+  );
 
   readonly activeFilterCount = computed(() => {
     const f = this.filters();
