@@ -130,6 +130,7 @@ const FIELD_CLS =
       <div
         *ngIf="dbStatus()"
         class="mx-auto mb-4 flex items-center gap-2 rounded-md px-3 py-1.5 text-sm w-fit"
+        style="position:sticky;top:3.5rem;z-index:30"
         [style.background]="
           dbStatus() === 'waking' ? 'rgba(251,191,36,0.12)' : 'rgba(34,197,94,0.12)'
         "

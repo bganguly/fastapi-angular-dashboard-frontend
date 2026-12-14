@@ -59,21 +59,21 @@ import { ThemeToggleComponent } from '@angular-dashboard/ui';
           <a
             routerLink="/dashboard"
             routerLinkActive="active-route"
-            class="nav-link"
+            class="nav-link hidden sm:inline"
             [routerLinkActiveOptions]="{ exact: false }"
             >Dashboard</a
           >
           <a
             routerLink="/orders"
             routerLinkActive="active-route"
-            class="nav-link"
+            class="nav-link hidden sm:inline"
             [routerLinkActiveOptions]="{ exact: false }"
             >Orders</a
           >
           <a
             routerLink="/customers"
             routerLinkActive="active-route"
-            class="nav-link"
+            class="nav-link hidden sm:inline"
             [routerLinkActiveOptions]="{ exact: false }"
             >Customers</a
           >
