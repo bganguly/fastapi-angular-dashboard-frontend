@@ -63,7 +63,7 @@ interface AggregateBucket {
 }
 
 const FIELD_CLS =
-  'w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm text-gray-900 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100';
+  'w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm text-gray-900 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100';
 
 @Component({
   selector: 'app-dashboard',
@@ -578,7 +578,7 @@ const FIELD_CLS =
                   type="search"
                   [value]="searchQuery()"
                   placeholder="Search name, email, notes… (press Enter)"
-                  class="w-full rounded-full border border-gray-300 bg-white py-2.5 pl-11 pr-4 text-sm text-gray-900 shadow-sm outline-none placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
+                  class="w-full rounded-full border border-gray-300 bg-white py-2.5 pl-11 pr-4 text-sm text-gray-900 shadow-sm outline-none placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100"
                   (keydown.enter)="commitSearch()"
                   (input)="onSearchInput($event)"
                 />
@@ -697,7 +697,7 @@ const FIELD_CLS =
                 >
                 <select
                   id="pageSize"
-                  class="rounded-md border border-gray-300 bg-white px-2 py-1 text-sm text-gray-900 outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
+                  class="rounded-md border border-gray-300 bg-white px-2 py-1 text-sm text-gray-900 outline-none dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100"
                   [value]="pageSize()"
                   (change)="onPageSize($event)"
                   aria-label="Rows per page"
