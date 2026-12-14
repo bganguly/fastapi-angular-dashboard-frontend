@@ -175,7 +175,7 @@ const FIELD_CLS =
         <div class="lg:w-64 lg:shrink-0">
           <button
             type="button"
-            class="mb-4 inline-flex items-center gap-2 rounded-md border border-gray-300 px-3 py-1.5 text-sm lg:hidden dark:border-gray-700"
+            class="mb-4 inline-flex items-center gap-2 rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-700 lg:hidden dark:border-gray-700 dark:text-gray-200"
             (click)="sidebarOpen.set(true)"
           >
             Filters{{ activeFilterCount() > 0 ? ' (' + activeFilterCount() + ')' : '' }}
