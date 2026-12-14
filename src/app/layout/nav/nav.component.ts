@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ThemeToggleComponent } from '@angular-dashboard/ui';
 
@@ -77,13 +77,77 @@ import { ThemeToggleComponent } from '@angular-dashboard/ui';
             [routerLinkActiveOptions]="{ exact: false }"
             >Customers</a
           >
+          <button
+            type="button"
+            class="sm:hidden flex h-7 w-7 items-center justify-center rounded-md text-gray-400 hover:text-white"
+            (click)="menuOpen.set(!menuOpen())"
+            aria-label="Menu"
+          >
+            @if (menuOpen()) {
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            } @else {
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            }
+          </button>
           <app-theme-toggle />
         </div>
       </div>
+      @if (menuOpen()) {
+        <div
+          class="sm:hidden"
+          style="border-top:1px solid rgba(255,255,255,0.06);background:rgba(15,15,19,0.97);padding:0.5rem 1.25rem 0.75rem"
+          (click)="menuOpen.set(false)"
+        >
+          <a
+            routerLink="/dashboard"
+            routerLinkActive="active-route"
+            class="nav-link"
+            [routerLinkActiveOptions]="{ exact: false }"
+            style="display:block;padding:0.5rem 0"
+            >Dashboard</a
+          >
+          <a
+            routerLink="/orders"
+            routerLinkActive="active-route"
+            class="nav-link"
+            [routerLinkActiveOptions]="{ exact: false }"
+            style="display:block;padding:0.5rem 0"
+            >Orders</a
+          >
+          <a
+            routerLink="/customers"
+            routerLinkActive="active-route"
+            class="nav-link"
+            [routerLinkActiveOptions]="{ exact: false }"
+            style="display:block;padding:0.5rem 0"
+            >Customers</a
+          >
+        </div>
+      }
     </nav>
   `,
 })
 export class NavComponent {
+  menuOpen = signal(false);
+
   goToPortfolio(e: MouseEvent) {
     e.preventDefault();
     const url = 'https://bganguly.github.io/#angular_dashboard';
