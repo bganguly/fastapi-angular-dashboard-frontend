@@ -48,7 +48,7 @@ import { ThemeToggleComponent } from '@angular-dashboard/ui';
           >
             <path d="M19 12H5M5 12l7-7M5 12l7 7" />
           </svg>
-          Portfolio
+          <span class="hidden sm:inline">Portfolio</span>
         </a>
         <span
           style="position:absolute;left:50%;transform:translateX(-50%);font-weight:600;font-size:0.9375rem;color:#e2e4ef;white-space:nowrap;pointer-events:none"
